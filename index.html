@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    
+  <!-- Encodage et compatibilité -->
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <!-- Vue responsive -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Titre de la page (70 caractères max, unique) -->
+  <title>Cours JavaScript Intensif - 10 Jours | Formation DOM et ES6+</title>
+
+  <!-- Meta description (150-160 caractères max) -->
+  <meta name="description" content="Cours JavaScript intensif sur 10 jours. Apprenez le DOM, ES6+, fonctions, événements, JSON, AJAX et modules pour devenir autonome en JS.">
+
+  <!-- Mots-clés (optionnel, Google ne s'en sert plus mais utile pour d'autres moteurs) -->
+  <meta name="keywords" content="JavaScript, DOM, formation, cours, ES6, développeur web, programmation">
+
+  <!-- Auteur -->
+  <meta name="author" content="Nom de l'auteur ou organisme">
+
+  <!-- Robots : indexation + suivi des liens -->
+  <meta name="robots" content="index, follow">
+
+  <!-- Canonical (évite le duplicate content) -->
+  <link rel="canonical" href="https://www.ton-site.com/cours-javascript">
+
+  <!-- Open Graph (Facebook, LinkedIn, etc.) -->
+  <meta property="og:title" content="Cours JavaScript Intensif - 10 Jours">
+  <meta property="og:description" content="Apprenez JavaScript et la manipulation du DOM en 10 jours, avec exercices et mini-projets.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.ton-site.com/cours-javascript">
+  <meta property="og:image" content="https://www.ton-site.com/images/cours-javascript-cover.jpg">
+  <meta property="og:locale" content="fr_FR">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cours JavaScript Intensif - 10 Jours">
+  <meta name="twitter:description" content="Devenez autonome en JavaScript en 10 jours.">
+  <meta name="twitter:image" content="https://www.ton-site.com/images/cours-javascript-cover.jpg">
+  <meta name="twitter:site" content="@TonCompteTwitter">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <!-- Manifest PWA (bonus SEO + Lighthouse) -->
+  <link rel="manifest" href="/manifest.json">
+
+  <!-- Couleur du thème (mobile Chrome, Android) -->
+  <meta name="theme-color" content="#667eea">
+
+  <!-- Données structurées JSON-LD (SEO avancé Google) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "Cours JavaScript Intensif - 10 Jours",
+    "description": "Apprenez JavaScript en 10 jours avec des exercices, projets pratiques et le DOM.",
+    "provider": {
+      "@type": "Organization",
+      "name": "Ton organisme de formation",
+      "sameAs": "https://www.ton-site.com"
+    }
+  }
+  </script>
+    <!-- Styles et polices -->
+
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/styles.css">
+    
+</head>
+<body>
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator">
+        <div class="scroll-progress" id="scrollProgress"></div>
+    </div>
+
+    <!-- Floating Particles -->
+    <div class="floating-particles" id="particles"></div>
+
+    <!-- Progress Indicator -->
+    <div class="progress-indicator" id="progressIndicator"></div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container hero-content">
+            <h1 class="hero-title">
+                <i class="fas fa-code"></i>
+                Parcours intensif JavaScript
+            </h1>
+            <p class="hero-subtitle">10 jours dédiés à JavaScript et à la manipulation du DOM</p>
+            
+            <div class="dom-explanation">
+                <h2 class="h4 mb-3">
+                    <i class="fab fa-js-square text-warning me-2"></i>
+                    Le DOM (Document Object Model)
+                </h2>
+                <p class="mb-3">Le <strong>DOM</strong> en JavaScript signifie <strong>Document Object Model</strong> (<em>modèle objet du document</em>).</p>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <h3><i class="fas fa-tree text-success me-2"></i>En bref</h3>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">• C'est la <strong>représentation en arbre</strong> de la page chargée par le navigateur.</li>
+                            <li class="mb-2">• Chaque morceau de la page est un <strong>nœud</strong><br>(document → éléments &lt;div&gt;, &lt;h1&gt;, attributs, textes, commentaires...).</li>
+                            <li class="mb-2">• Le DOM est une <strong>API</strong> (un ensemble d'objets et de méthodes) que JavaScript utilise pour <strong>lire</strong> et <strong>modifier</strong> la page <strong>après</strong> son chargement.</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h4><i class="fas fa-question-circle text-info me-2"></i>Pourquoi c'est important pour les interactions avec une page web ?</h4>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">• Permet de <strong>sélectionner</strong> des éléments, <strong>changer</strong> du texte/styles, <strong>créer/supprimer</strong> des éléments, <strong>écouter</strong> des événements (clic, input, etc.).</li>
+                            <li class="mb-2">• La page affichée peut donc devenir <strong>interactive</strong> et <strong>dynamique</strong>.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h5 class="mt-4"><i class="fas fa-code text-primary me-2"></i>Exemples ultra courts</h5>
+                <div class="code-example">
+<pre><code>&lt;h1 id="title"&gt;Bonjour à vous les stagiaires DWWM&lt;/h1&gt;
+&lt;button id="btn"&gt;Changer le titre&lt;/button&gt;
+
+// 1) Sélection
+const title = document.querySelector('#title');
+const btn = document.getElementById('btn');
+
+// 2) Lecture / écriture
+console.log(title.textContent); // "Bonjour à vous les stagiaires DWWM"
+title.textContent = 'Hello, DOM !'; // modifie le texte
+
+// 3) Style & classes
+title.classList.add('highlight'); // ajoute une classe CSS
+
+// 4) Événements
+btn.addEventListener('click', () =&gt; {
+    const badge = document.createElement('span');
+    badge.textContent = ' ✅';
+    title.appendChild(badge); // insère un nouveau nœud
+});</code></pre>
+                </div>
+
+                <h5><i class="fas fa-lightbulb text-warning me-2"></i>Points à retenir</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2">• <strong>DOM ≠ HTML brut</strong> : le DOM est la <em>version vivante</em> de la page<br>(elle peut différer du code source si JS a déjà modifié la page).</li>
+                    <li class="mb-2">• <strong>Document</strong> est la porte d'entrée principale<br>(ex. document.querySelector, document.createElement).</li>
+                    <li class="mb-2">• Le <strong>BOM</strong> (Browser Object Model) est autre chose : il concerne l'environnement navigateur (window, location, history, etc.).</li>
+                    <li class="mb-2">• Notion avancée : <strong>Shadow DOM</strong> (encapsulation d'éléments, surtout en Web Components).</li>
+                </ul>
+
+                <div class="text-center mt-4 p-3" style="background: rgba(255, 255, 255, 0.1); border-radius: 12px;">
+                    <strong>En une phrase :</strong> le DOM est la <strong>structure manipulable</strong> de votre page — JavaScript s'en sert pour la <strong>faire évoluer en direct</strong>.
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <p class="lead">Vous partirez <strong>de zéro</strong>, sans aucun bout de code pré-écrit : tout ce que vous produirez viendra de vos efforts, de vos recherches personnelles et de ce cours comme unique support.</p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-4 mb-3">
+                        <div class="p-3" style="background: rgba(255, 255, 255, 0.1); border-radius: 12px;">
+                            <h6><i class="fas fa-calendar-day text-info me-2"></i>Chaque journée est structurée ainsi :</h6>
+                            <ul class="list-unstyled mt-2 text-start">
+                                <li>• <strong>6 exemples de code</strong> commentés, pour vous guider pas à pas.</li>
+                                <li>• <strong>6 exercices débutants</strong> pour poser les bases.</li>
+                                <li>• <strong>6 exercices intermédiaires</strong> pour monter en compétence.</li>
+                                <li>• <strong>1 mini-projet débutant</strong>, pour expérimenter.</li>
+                                <li>• <strong>1 mini-projet intermédiaire</strong>, pour vous challenger.</li>
+                                <li>• <strong>1 mini-projet expert</strong> pour aller plus loin</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-8 mb-3">
+                        <div class="p-3" style="background: rgba(255, 255, 255, 0.1); border-radius: 12px;">
+                            <h6><i class="fas fa-trophy text-warning me-2"></i>Objectif final</h6>
+                            <p class="text-start mb-0">Au terme de ces 10 jours, vous aurez toutes les clés pour réaliser <strong>en autonomie</strong> une page d'administration de messages avec un formulaire d'envoi de messages que l'administrateur pourra gérer dès réception (voir, répondre, archiver ou supprimer) pour laquelle vous aurez un cahier des charges précis à respecter.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-container">
+            <div class="p-4">
+                <div class="text-center mb-5">
+                    <h2 class="display-6 fw-bold text-primary mb-3">
+                        <i class="fas fa-graduation-cap me-3"></i>
+                        Programme des 10 jours
+                    </h2>
+                    <p class="lead text-muted">Cliquez sur chaque jour pour découvrir le contenu détaillé</p>
+                </div>
+
+                <!-- Day 1 -->
+                <div class="day-card" data-day="1">
+                    <div class="day-header" onclick="toggleDay(1)">
+                        <h3>
+                            <div class="d-flex align-items-center">
+                                <div class="day-icon">1</div>
+                                <span>Jour 1 : Les fondamentaux et la syntaxe (DOM)</span>
+                            </div>
+                            <i class="fas fa-chevron-down toggle-icon" id="icon-1"></i>
+                        </h3>
+                    </div>
+                    <div class="day-content" id="content-1">
+                        <div class="objectives">
+                            <h5><i class="fas fa-target me-2"></i>Objectifs</h5>
+                            <p class="mb-0">Comprendre variables, constantes, opérations, conditions.</p>
+                        </div>
+                        
+                        <div class="section-title">Exemples</div>
+                        <div class="content-list">
+                            Afficher une valeur dans le DOM, concaténer des chaînes, calculs simples.
+                        </div>
+                        
+                        <div class="section-title">Exos débutants</div>
+                        <div class="content-list">
+                            Déclarer/afficher age, conditions "Pair/Impair", etc.
+                        </div>
+                        
+                        <div class="section-title">Exos intermédiaires</div>
+                        <div class="content-list">
+                            prompt() + carré, opérateur ternaire, typeof.
+                        </div>
+                        
+                        <div class="mini-project">
+                            <h6><i class="fas fa-rocket me-2"></i>Mini-projet débutant</h6>
+                            Créer une calculatrice basique dans un &lt;div&gt;.
+                        </div>
+                        
+                        <div class="mini-project">
+                            <h6><i class="fas fa-star me-2"></i>Mini-projet intermédiaire</h6>
+                            Convertisseur Celsius ↔ Fahrenheit avec affichage DOM.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 2 -->
+                <div class="day-card" data-day="2">
+                    <div class="day-header" onclick="toggleDay(2)">
+                        <h3>
+                            <div class="d-flex align-items-center">
+                                <div class="day-icon">2</div>
+                                <span>Jour 2 : Fonctions, portée et expressions (DOM)</span>
+                            </div>
+                            <i class="fas fa-chevron-down toggle-icon" id="icon-2"></i>
+                        </h3>
+                    </div>
+                    <div class="day-content" id="content-2">
+                        <div class="objectives">
+                            <h5><i class="fas fa-target me-2"></i>Objectifs</h5>
+                            <p class="mb-0">Maîtriser fonctions classiques, fléchées, portée, IIFE, closures.</p>
+                        </div>
+                        
+                        <div class="section-title">Exemples</div>
+                        <div class="content-list">
+                            greet(name), add(a,b), démonstration de portée, IIFE.
+                        </div>
+                        
+                        <div class="section-title">Exos débutants</div>
+                        <div class="content-list">
+                            square(n), isEven(n), fonction à paramètre par défaut.
+                        </div>
+                        
+                        <div class="section-title">Exos intermédiaires</div>
+                        <div class="content-list">
+                            factorial(n) récursive, sumArray, closure compteur.
+                        </div>
+                        
+                        <div class="mini-project">
+                            <h6><i class="fas fa-rocket me-2"></i>Mini-projet débutant</h6>
+                            Gestionnaire de notes : saisir et afficher une liste.
+                        </div>
+                        
+                        <div class="mini-project">
+                            <h6><i class="fas fa-star me-2"></i>Mini-projet intermédiaire</h6>
+                            To-do List modulaire (ajout, suppression, toggle).
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 3 -->
+                <div class="day-card" data-day="3">
+                    <div class="day-header" onclick="toggleDay(3)">
+                        <h3>
+                            <div class="d-flex align-items-center">
+                                <div class="day-icon">3</div>
+                                <span>Jour 3 : Tableaux et boucles (DOM)</span>
+                            </div>
+                            <i class="fas fa-chevron-down toggle-icon" id="icon-3"></i>
+                        </h3>
+                    </div>
+                    <div class="day-content" id="content-3">
+                        <div class="objectives">
+                            <h5><i class="fas fa-target me-2"></i>Objectifs</h5>
+                            <p class="mb-0">Créer et manipuler tableaux, boucles for, forEach, méthodes map, filter, reduce.</p>
+                        </div>
+                        
+                        <div class="section-title">Exemples</div>
+                        <div class="content-list">
+                            Accès/suppression, itération, transformation avec map.
+                        </div>
+                        
+                        <div class="section-title">Exos débutants</div>
+                        <div class="content-list">
+                            Parcours simple, push, pop, for...of.
+                        </div>
+                        
+                        <div class="section-title">Exos intermédiaires</div>
+                        <div class="content-list">
+                            Filtrer pairs, réduction, indexation, tri.
+                        </div>
+                        
+                        <div class="mini-project">
+                            <h6><i class="fas fa-rocket me-2"></i>Mini-projet débutant</h6>
+                            Galerie d'images dynamique.
+                        </div>
+                        
+                        <div class="mini-project">
+                            <h6><i class="fas fa-star me-2"></i>Mini-projet intermédiaire</h6>
+                            Filtre de produits selon un prix saisi.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 4 -->
+                <div class="day-card" data-day="4">
+                    <div class="day-header" onclick="toggleDay(4)">
+                        <h3>
+                            <div class="d-flex align-items-center">
+                                <div class="day-icon">4</div>
+                                <span>Jour 4 : Objets et manipulations (DOM)</span>
+                            </div>
+                            <i class="fas fa-chevron-down toggle-icon" id="icon-4"></i>
+                        </h3>
+                    </div>
+                    <div class="day-content" id="content-4">
+                        <div class="objectives">
+                            <h5><i class="fas fa-target me-2"></i>Objectifs</h5>
+                            <p class="mb-0">Comprendre objets littéraux, méthodes, this, prototype.</p>
+                        </div>
+                        
+                        <div class="section-title">Exemples</div>
+                        <div class="content-list">
+                            Création/lecture/modification d'objets, Object.keys, boucle for...in.
+                        </div>
+                        
+                        <div class="section-title">Exos débutants</div>
+                        <div class="content-list">
+                            Définir un objet book, modifier ses propriétés.
+                        </div>
+                        
+                        <div class="section-title">Exos intermédiaires</div>
+                        <div class="content-list">
+                            Constructeur Car, ajout de méthode prototype, fusion d'objets.
+                        </div>
+                        
+                        <div class="mini-project">
+                            <h6><i class="fas fa-rocket me-2"></i>Mini-projet débutant</h6>
+                            Carnet d'adresses (affichage en tableau HTML).
+                        </div>
+                        
+                        <div class="mini-project">
+                            <h6><i class="fas fa-star me-2"></i>Mini-projet intermédiaire</h6>
+                            Simulation CRUD d'utilisateurs.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 5 -->
+                <div class="day-card" data-day="5">
+                    <div class="day-header" onclick="toggleDay(5)">
+                        <h3>
+                            <div class="d-flex align-items-center">
+                                <div class="day-icon">5</div>
+                                <span>Jour 5 : Sélection et manipulation du DOM</span>
+                            </div>
+                            <i class="fas fa-chevron-down toggle-icon" id="icon-5"></i>
+                        </h3>
+                    </div>
+                    <div class="day-content" id="content-5">
+                        <div class="objectives">
+                            <h5><i class="fas fa-target me-2"></i>Objectifs</h5>
+                            <p class="mb-0">Sélectionner (getElementById, querySelector), créer/supprimer éléments, gérer classes et styles.</p>
+                        </div>
+                        
+                        <div class="section-title">Exemples</div>
+                        <div class="content-list">
+                            Changer le texte d'un &lt;h1&gt;, ajouter un &lt;div&gt;, supprimer un &lt;li&gt;.
+                        </div>
+                        
+                        <div class="section-title">Exos débutants</div>
+                        <div class="content-list">
+                            Modifier couleur de fond, ajouter une classe, insérer un paragraphe.
+                        </div>
+                        
+                        <div class="section-title">Exos intermédiaires</div>
+                        <div class="content-list">
+                            Générer un &lt;table&gt; à partir d'un tableau d'objets, cloner un nœud, valider un formulaire.
+                        </div>
+                        
+                        <div class="mini-project">
+                            <h6><i class="fas fa-rocket me-2"></i>Mini-projet débutant</h6>
+                            Boîte à citations aléatoires.
+                        </div>
+                        
+                        <div class="mini-project">
+                            <h6><i class="fas fa-star me-2"></i>Mini-projet intermédiaire</h6>
+                            FAQ interactive (toggle show/hide).
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 6 -->
+                <div class="day-card" data-day="6">
+                    <div class="day-header" onclick="toggleDay(6)">
+                        <h3>
+                            <div class="d-flex align-items-center">
+                                <div class="day-icon">6</div>
+                                <span>Jour 6 : Gestion des événements (DOM)</span>
+                            </div>
+                            <i class="fas fa-chevron-down toggle-icon" id="icon-6"></i>
+                        </h3>
+                    </div>
+                    <div class="day-content" id="content-6">
+                        <div class="objectives">
+                            <h5><i class="fas fa-target me-2"></i>Objectifs</h5>
+                            <p class="mb-0">Gérer clics, saisie, soumission de formulaire, événements souris et clavier.</p>
+                        </div>
+                        
+                        <div class="section-title">Exemples</div>
+                        <div class="content-list">
+                            addEventListener('click'), input, submit, keydown, mouseover.
+                        </div>
+                        
+                        <div class="section-title">Exos débutants</div>
+                        <div class="content-list">
+                            Cacher une image au clic, compteur de frappes, empêcher navigation d'un lien.
+                        </div>
+                        
+                        <div class="section-title">Exos intermédiaires</div>
+                        <div class="content-list">
+                            Drag & drop simple, resize de la fenêtre, debounce scroll, menu clic extérieur.
+                        </div>
+                        
+                        <div class="mini-project">
+                            <h6><i class="fas fa-rocket me-2"></i>Mini-projet débutant</h6>
+                            Quiz interactif.
+                        </div>
+                        
+                        <div class="mini-project">
+                            <h6><i class="fas fa-star me-2"></i>Mini-projet intermédiaire</h6>
+                            Slider d'images automatique et manuel.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 7 -->
+                <div class="day-card" data-day="7">
+                    <div class="day-header" onclick="toggleDay(7)">
+                        <h3>
+                            <div class="d-flex align-items-center">
+                                <div class="day-icon">7</div>
+                                <span>Jour 7 : ES6+ (déstructuration, rest/spread, template literals) (DOM)</span>
+                            </div>
+                            <i class="fas fa-chevron-down toggle-icon" id="icon-7"></i>
+                        </h3>
+                    </div>
+                    <div class="day-content" id="content-7">
+                        <div class="objectives">
+                            <h5><i class="fas fa-target me-2"></i>Objectifs</h5>
+                            <p class="mb-0">Utiliser destructuration, opérateurs rest et spread, littéraux de gabarits, arrow functions.</p>
+                        </div>
+                        
+                        <div class="section-title">Exemples</div>
+                        <div class="content-list">
+                            [a, b] = array, { name } = obj, ...rest, ...spread, `${}`.
+                        </div>
+                        
+                        <div class="section-title">Exos débutants</div>
+                        <div class="content-list">
+                            Destructurer petits tableaux/objets, copier avec spread.
+                        </div>
+                        
+                        <div class="section-title">Exos intermédiaires</div>
+                        <div class="content-list">
+                            Fusion d'objets, function joinStrings(...args), shallow vs deep copy.
+                        </div>
+                        
+                        <div class="mini-project">
+                            <h6><i class="fas fa-rocket me-2"></i>Mini-projet débutant</h6>
+                            Générateur de phrase à partir de trois champs.
+                        </div>
+                        
+                        <div class="mini-project">
+                            <h6><i class="fas fa-star me-2"></i>Mini-projet intermédiaire</h6>
+                            Tableau de bord affichant des cartes dynamiques.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 8 -->
+                <div class="day-card" data-day="8">
+                    <div class="day-header" onclick="toggleDay(8)">
+                        <h3>
+                            <div class="d-flex align-items-center">
+                                <div class="day-icon">8</div>
+                                <span>Jour 8 : Asynchrone (callbacks, Promises, async/await) (DOM)</span>
+                            </div>
+                            <i class="fas fa-chevron-down toggle-icon" id="icon-8"></i>
+                        </h3>
+                    </div>
+                    <div class="day-content" id="content-8">
+                        <div class="objectives">
+                            <h5><i class="fas fa-target me-2"></i>Objectifs</h5>
+                            <p class="mb-0">Comprendre setTimeout, Promises, .then/.catch, async/await, fetch.</p>
+                        </div>
+                        
+                        <div class="section-title">Exemples</div>
+                        <div class="content-list">
+                            Création et utilisation de Promises, chargement de données via fetch.
+                        </div>
+                        
+                        <div class="section-title">Exos débutants</div>
+                        <div class="content-list">
+                            delay(ms) retournant une Promise, affichage après délai, then.
+                        </div>
+                        
+                        <div class="section-title">Exos intermédiaires</div>
+                        <div class="content-list">
+                            Promise.all, timeout/retry, enchaînements d'appels, POST fetch.
+                        </div>
+                        
+                        <div class="mini-project">
+                            <h6><i class="fas fa-rocket me-2"></i>Mini-projet débutant</h6>
+                            Lazy-loading d'images au scroll.
+                        </div>
+                        
+                        <div class="mini-project">
+                            <h6><i class="fas fa-star me-2"></i>Mini-projet intermédiaire</h6>
+                            Galerie paginée depuis une API publique.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 9 -->
+                <div class="day-card" data-day="9">
+                    <div class="day-header" onclick="toggleDay(9)">
+                        <h3>
+                            <div class="d-flex align-items-center">
+                                <div class="day-icon">9</div>
+                                <span>Jour 9 : JSON, stockage local et AJAX (DOM)</span>
+                            </div>
+                            <i class="fas fa-chevron-down toggle-icon" id="icon-9"></i>
+                        </h3>
+                    </div>
+                    <div class="day-content" id="content-9">
+                        <div class="objectives">
+                            <h5><i class="fas fa-target me-2"></i>Objectifs</h5>
+                            <p class="mb-0">Travailler avec JSON.stringify/parse, localStorage & sessionStorage, requêtes AJAX (XHR et fetch).</p>
+                        </div>
+                        
+                        <div class="section-title">Exemples</div>
+                        <div class="content-list">
+                            Sérialiser objets, stocker/récupérer données, GET/POST AJAX.
+                        </div>
+                        
+                        <div class="section-title">Exos débutants</div>
+                        <div class="content-list">
+                            Manipuler le stockage, afficher les clés, formater les données.
+                        </div>
+                        
+                        <div class="section-title">Exos intermédiaires</div>
+                        <div class="content-list">
+                            Wrapper ajax(), cache local, synchronisation multi-onglets.
+                        </div>
+                        
+                        <div class="mini-project">
+                            <h6><i class="fas fa-rocket me-2"></i>Mini-projet débutant</h6>
+                            To-do List persistante.
+                        </div>
+                        
+                        <div class="mini-project">
+                            <h6><i class="fas fa-star me-2"></i>Mini-projet intermédiaire</h6>
+                            Dashboard météo avec mise à jour périodique.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 10 -->
+                <div class="day-card" data-day="10">
+                    <div class="day-header" onclick="toggleDay(10)">
+                        <h3>
+                            <div class="d-flex align-items-center">
+                                <div class="day-icon">10</div>
+                                <span>Jour 10 : Modules ES, bundling et mise en production (DOM)</span>
+                            </div>
+                            <i class="fas fa-chevron-down toggle-icon" id="icon-10"></i>
+                        </h3>
+                    </div>
+                    <div class="day-content" id="content-10">
+                        <div class="objectives">
+                            <h5><i class="fas fa-target me-2"></i>Objectifs</h5>
+                            <p class="mb-0">Modulariser son code (export/import), découvrir les bundlers (Webpack/Rollup), config Babel et sourcemaps.</p>
+                        </div>
+                        
+                        <div class="section-title">Exemples</div>
+                        <div class="content-list">
+                            Modules ES, import dynamique, mock pour tests.
+                        </div>
+                        
+                        <div class="section-title">Exos débutants</div>
+                        <div class="content-list">
+                            Créer/importer modules, tester en Live Server.
+                        </div>
+                        
+                        <div class="section-title">Exos intermédiaires</div>
+                        <div class="content-list">
+                            Config bundler minimale, loaders CSS/images, tree-shaking.
+                        </div>
+                        
+                        <div class="mini-project">
+                            <h6><i class="fas fa-rocket me-2"></i>Mini-projet débutant</h6>
+                            Page statique modulée.
+                        </div>
+                        
+                        <div class="mini-project" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <h6><i class="fas fa-crown me-2"></i>Mini-projet intermédiaire (Grand final)</h6>
+                            <strong>Autonomement</strong> reproduisez la page d'administration de messages, depuis zéro, en y intégrant :
+                            <ul class="mt-2 mb-0">
+                                <li>Chargement et affichage paginé des messages</li>
+                                <li>Filtres et tri dynamiques</li>
+                                <li>Modals de détail et réponses</li>
+                                <li>Archivage, suppression et notifications toast</li>
+                                <li>Auto-rafraîchissement et gestion des erreurs</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Conclusion Section -->
+    <section class="conclusion-section">
+        <div class="container">
+            <h2 class="conclusion-title">
+                <i class="fas fa-trophy me-3"></i>
+                Conclusion
+            </h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h3 class="h4 mb-4">Félicitations !</h3>
+                    <p class="lead mb-4">Vous aurez suivi un cursus complet, sans jamais copier-coller de code : tout ce que vous écrirez sera maintenant le fruit de vos recherches et de votre application des concepts.</p>
+                    
+                    <p class="mb-4">Le <strong>grand final</strong>, la page d'administration, est l'occasion de démontrer votre autonomie, votre rigueur et votre créativité.</p>
+                    
+                    <p class="mb-4">Lancez-vous, expérimentez, testez, et bâtissez la meilleure version possible de ce projet.</p>
+                    
+                    <div class="text-center mt-5">
+                        <h4 class="text-warning mb-3">
+                            <i class="fas fa-heart me-2"></i>
+                            Je crois en votre réussite : à vos claviers !
+                        </h4>
+                        <div class="d-flex justify-content-center gap-3">
+                            <i class="fas fa-keyboard fa-2x text-info"></i>
+                            <i class="fas fa-code fa-2x text-success"></i>
+                            <i class="fas fa-rocket fa-2x text-warning"></i>
+                        </div>
+                        <a href="Déroulé-cours-JavaScript.pdf" target="_blank" class="pdf-download">
+                            <i class="fas fa-file-pdf me-2"></i>
+                            Télécharger le cours complet en PDF
+                        </a>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bouton retour en haut -->
+    <button id="backToTop" title="Retour en haut">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+        
+    
+</body>
+</html>
